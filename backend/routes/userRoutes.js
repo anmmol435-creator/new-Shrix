@@ -15,10 +15,26 @@ const generateToken = (id) => {
 // @route   POST /api/users/register
 router.post('/register', async (req, res) => {
   try {
-    const { name, email, password } = req.body;
+    const { name, email, password, recaptchaToken } = req.body;
 
-    if (!name || !email || !password) {
-      return res.status(400).json({ message: 'Please enter all fields' });
+    if (!name || !email || !password || !recaptchaToken) {
+      return res.status(400).json({ message: 'Please enter all fields and complete reCAPTCHA' });
+    }
+
+    // Verify reCAPTCHA
+    const secretKey = process.env.RECAPTCHA_SECRET_KEY || '6LeIxAcTAAAAAGG-vFI1TnRWxMZNFuojJ4WifJWe'; // Fallback to test secret key
+    const verifyUrl = `https://www.google.com/recaptcha/api/siteverify?secret=${secretKey}&response=${recaptchaToken}`;
+    
+    try {
+      const recaptchaRes = await fetch(verifyUrl, { method: 'POST' });
+      const recaptchaData = await recaptchaRes.json();
+
+      if (!recaptchaData.success) {
+        return res.status(400).json({ message: 'reCAPTCHA verification failed' });
+      }
+    } catch (err) {
+      console.error('reCAPTCHA verification error:', err);
+      // Optional: fallback behavior if Google API is down
     }
 
     const userExists = await User.findOne({ email });
