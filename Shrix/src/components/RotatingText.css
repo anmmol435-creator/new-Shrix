@@ -1,0 +1,43 @@
+.rotating-text-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 4rem;
+  font-weight: 900;
+  margin: 4rem 0;
+  color: var(--text-dark);
+  font-family: 'Inter', sans-serif;
+  perspective: 1000px;
+}
+
+.rotating-text-static {
+  white-space: pre;
+}
+
+.rotating-text-content {
+  position: relative;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  height: 1.2em;
+  overflow: hidden;
+  padding: 0 10px;
+  min-width: 6ch;
+}
+
+.rotating-text-dynamic {
+  display: block;
+  color: #28a745;
+  background: rgba(40, 167, 69, 0.08);
+  padding: 0 15px;
+  border-radius: 8px;
+  transform-style: preserve-3d;
+}
+
+@media (max-width: 768px) {
+  .rotating-text-wrapper {
+    font-size: 2rem;
+    flex-wrap: wrap;
+    text-align: center;
+  }
+}

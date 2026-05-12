@@ -1,0 +1,61 @@
+.circular-text-wrapper {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 2rem auto;
+  pointer-events: auto;
+  user-select: none;
+}
+
+.circular-text-ring {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transform-origin: center center;
+}
+
+.circular-char {
+  position: absolute;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  transform-origin: 0 radius; /* This is handled by JSX translateY */
+  display: inline-block;
+  text-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+  white-space: pre;
+}
+
+.color-green {
+  color: #28a745;
+}
+
+.color-black {
+  color: #000000;
+}
+
+.circular-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  /* width: 200px; */
+  /* height: 200px; */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 5;
+}
+
+.center-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 0 5px rgba(0, 0, 0, 0.1));
+}
+

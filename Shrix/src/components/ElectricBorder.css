@@ -1,0 +1,87 @@
+.electric-border-container {
+  position: relative;
+  padding: 4px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: transparent;
+  display: flex;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  width: 100%;
+  height: 100%;
+}
+
+.electric-border-container:hover {
+  transform: translateY(-5px) scale(1.02);
+}
+
+.electric-border-line {
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: conic-gradient(
+    from 0deg,
+    var(--color1),
+    var(--color2),
+    var(--color3),
+    var(--color4),
+    var(--color1)
+  );
+  animation: rotate var(--speed) linear infinite;
+  z-index: 1;
+}
+
+.electric-border-glow {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(57, 255, 20, 0.15) 0%, transparent 70%);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  transition: opacity 0.3s ease;
+  opacity: 0;
+}
+
+.electric-border-container:hover .electric-border-glow {
+  opacity: 1;
+}
+
+.electric-border-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: var(--bg-color);
+  border-radius: 16px;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Ensure children cards are transparent to let the border shine */
+.electric-border-inner .domain-card,
+.electric-border-inner .step-card {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  margin: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Specific electric colors for Shrix */
+:root {
+  --shrix-green: #28a745;
+  --shrix-electric: #39ff14;
+}
