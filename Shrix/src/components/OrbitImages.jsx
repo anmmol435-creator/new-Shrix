@@ -1,4 +1,3 @@
-import React from 'react';
 import './OrbitImages.css';
 
 // Import local assets

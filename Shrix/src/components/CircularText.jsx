@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, useMotionValue, useAnimationFrame } from 'framer-motion';
 import logo from '../assets/logo.png';
 import './CircularText.css';
@@ -16,7 +16,7 @@ const CircularText = ({
   const [responsiveFontSize, setResponsiveFontSize] = useState(initialFontSize);
   const [responsiveLogoSize, setResponsiveLogoSize] = useState(initialLogoSize);
 
-  React.useEffect(() => {
+  useEffect(() => {
     const handleResize = () => {
       if (window.innerWidth < 480) {
         setResponsiveRadius(initialRadius * 0.6);
@@ -36,7 +36,7 @@ const CircularText = ({
     handleResize();
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
-  }, [initialRadius, initialFontSize]);
+  }, [initialRadius, initialFontSize, initialLogoSize]);
 
   const characters = text.split("");
   const degreeStep = 360 / characters.length;

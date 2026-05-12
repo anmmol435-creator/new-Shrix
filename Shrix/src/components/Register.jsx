@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import { useState, useRef } from 'react';
 import ReCAPTCHA from "react-google-recaptcha";
 
 const Register = () => {
@@ -66,7 +66,7 @@ const Register = () => {
         recaptchaRef.current.reset();
         setRecaptchaToken(null);
       }
-    } catch (err) {
+    } catch {
       setError('Server error. Please try again later.');
     } finally {
       setLoading(false);

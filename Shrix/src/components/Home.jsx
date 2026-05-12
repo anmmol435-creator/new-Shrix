@@ -1,6 +1,4 @@
-import React from 'react';
 import { Link } from 'react-router-dom';
-import logo from '../assets/logo.png';
 import AboutUs from './AboutUs';
 import TechStack from './TechStack';
 import CircularText from './CircularText';

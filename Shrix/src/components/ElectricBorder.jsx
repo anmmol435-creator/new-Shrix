@@ -1,11 +1,10 @@
-import React, { useRef, useState, useEffect } from 'react';
+import { useRef, useState } from 'react';
 import './ElectricBorder.css';
 
 const ElectricBorder = ({ 
   children, 
   className = "", 
   backgroundColor = "#000", 
-  active = true,
   speed = 2,
   colors = ["#39ff14", "#00f2ff", "#7000ff", "#39ff14"] 
 }) => {
