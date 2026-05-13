@@ -1,6 +1,9 @@
 import { useState, useRef } from 'react';
 import ReCAPTCHA from "react-google-recaptcha";
 
+const apiBaseUrl = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '');
+const recaptchaSiteKey = import.meta.env.VITE_RECAPTCHA_SITE_KEY || '6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI';
+
 const Register = () => {
   const recaptchaRef = useRef();
   const [formData, setFormData] = useState({
@@ -41,7 +44,7 @@ const Register = () => {
     setLoading(true);
 
     try {
-      const response = await fetch('/api/users/register', {
+      const response = await fetch(`${apiBaseUrl}/api/users/register`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -135,7 +138,7 @@ const Register = () => {
           <div className="form-group recaptcha-wrapper" style={{ display: 'flex', justifyContent: 'center', marginBottom: '1.5rem' }}>
             <ReCAPTCHA
               ref={recaptchaRef}
-              sitekey="6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI"
+              sitekey={recaptchaSiteKey}
               onChange={onRecaptchaChange}
             />
           </div>

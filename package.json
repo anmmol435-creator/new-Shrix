@@ -1,0 +1,12 @@
+{
+  "name": "shrix-hostinger",
+  "private": true,
+  "scripts": {
+    "install:all": "npm --prefix Shrix install && npm --prefix backend install",
+    "build": "npm --prefix Shrix run build",
+    "start": "npm --prefix backend start"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  }
+}
