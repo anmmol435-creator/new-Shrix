@@ -1,15 +1,16 @@
 import { useState, useEffect } from 'react';
 import { motion, useMotionValue, useAnimationFrame } from 'framer-motion';
-import logo from '../assets/logo.png';
+import defaultLogo from '../assets/logo.png';
 import './CircularText.css';
 
 const CircularText = ({ 
   text = "SHRIX TECHNOLOGIES • SHRIX TECHNOLOGIES • ", 
-  radius: initialRadius = 75, 
+  radius: initialRadius = 200, 
   fontSize: initialFontSize = "1rem", 
-  logoSize: initialLogoSize = 180,
+  logoSize: initialLogoSize = 220,
   spinDuration = 20,
-  className = "" 
+  className = "",
+  centerImage = null
 }) => {
   const [isHovered, setIsHovered] = useState(false);
   const [responsiveRadius, setResponsiveRadius] = useState(initialRadius);
@@ -77,7 +78,12 @@ const CircularText = ({
         ))}
       </motion.div>
       <div className="circular-center" style={{ width: responsiveLogoSize, height: responsiveLogoSize }}>
-        <img src={logo} alt="Shrix Logo" className="center-logo" />
+        <img 
+          src={centerImage || defaultLogo} 
+          alt="Center Logo" 
+          className="center-logo" 
+          style={centerImage ? { borderRadius: '50%', objectFit: 'cover', width: '100%', height: '100%' } : {}}
+        />
       </div>
     </div>
   );

@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import OrbitImages from './OrbitImages';
+import TiltedCard from './TiltedCard';
+import logo from '../assets/logo.png';
 
 const Contact = () => {
   const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '' });
@@ -90,6 +92,16 @@ const Contact = () => {
             <button type="submit" className="btn btn-primary contact-submit-btn">Send Message 🚀</button>
           </form>
         </div>
+      </div>
+
+      <div className="contact-tilted-section">
+        <TiltedCard rotateDegree={20} glareOpacity={0.5}>
+          <img src={logo} alt="ShRiX Logo" className="tilted-logo" />
+          <div className="tilted-card-text">
+            <h2 style={{ color: 'var(--primary-green)', marginTop: '1.5rem', fontSize: '2rem' }}>ShRiX Technologies</h2>
+            <p style={{ color: 'var(--text-light)', fontSize: '1.1rem' }}>Innovation in every pixel.</p>
+          </div>
+        </TiltedCard>
       </div>
 
       <OrbitImages 

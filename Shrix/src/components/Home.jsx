@@ -5,6 +5,7 @@ import CircularText from './CircularText';
 import ExpertiseValues from './ExpertiseValues';
 import LogoLoop from './LogoLoop';
 import RotatingText from './RotatingText';
+import trainingDevLogo from '../assets/training-dev.png';
 
 const Home = () => {
   return (
@@ -71,8 +72,10 @@ const Home = () => {
       <CircularText 
         text="SHRIX TECHNOLOGIES • SHRIX TECHNOLOGIES • " 
         spinDuration={20} 
-        radius={160}
+        radius={220}
         fontSize="1.8rem"
+        logoSize={250}
+        centerImage={trainingDevLogo}
       />
 
       <section className="training-section">

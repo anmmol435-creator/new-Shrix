@@ -1,0 +1,101 @@
+.tilted-card-wrapper {
+  perspective: 1000px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  padding: 2rem;
+}
+
+.tilted-card {
+  position: relative;
+  width: 400px;
+  height: 500px;
+  background: rgba(255, 255, 255, 0.8); /* Changed back to white glass */
+  border-radius: 32px;
+  padding: 3rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  overflow: hidden;
+  /* Glowing Border Effect */
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(12px);
+}
+
+/* Animated Border Gradient */
+.tilted-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: conic-gradient(
+    transparent,
+    var(--primary-green),
+    transparent,
+    rgba(255, 255, 255, 0.6), /* Switched black to white */
+    transparent,
+    var(--primary-green),
+    transparent
+  );
+  animation: rotate-border 4s linear infinite;
+  z-index: 0;
+}
+
+/* Inner cover to make border thin */
+.tilted-card::after {
+  content: '';
+  position: absolute;
+  inset: 4px; /* Border thickness */
+  background: rgba(255, 255, 255, 0.9); /* Matching white background */
+  border-radius: 28px;
+  z-index: 1;
+}
+
+@keyframes rotate-border {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.tilted-card.with-shadow {
+  box-shadow: 0 0 30px rgba(40, 167, 69, 0.2);
+}
+
+.tilted-card-content {
+  position: relative;
+  z-index: 5; /* Above after/before */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  pointer-events: none;
+}
+
+.tilted-card-glare {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.tilted-card-content img {
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+  filter: drop-shadow(0 15px 25px rgba(0, 0, 0, 0.1));
+}
+
+@media (max-width: 500px) {
+  .tilted-card {
+    width: 300px;
+    height: 400px;
+  }
+}
