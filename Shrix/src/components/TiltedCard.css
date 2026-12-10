@@ -93,9 +93,34 @@
   filter: drop-shadow(0 15px 25px rgba(0, 0, 0, 0.1));
 }
 
+.tilted-card-title {
+  font-size: 2rem;
+  text-align: center;
+}
+
+.tilted-card-subtitle {
+  font-size: 1.1rem;
+  text-align: center;
+}
+
 @media (max-width: 500px) {
   .tilted-card {
-    width: 300px;
-    height: 400px;
+    width: 280px;
+    height: 280px;
+    padding: 1.5rem;
+    justify-content: center;
+  }
+  
+  .tilted-card-content img {
+    max-width: 150px;
+  }
+
+  .tilted-card-title {
+    font-size: 1.4rem;
+    margin-top: 0.5rem !important;
+  }
+
+  .tilted-card-subtitle {
+    font-size: 0.9rem;
   }
 }

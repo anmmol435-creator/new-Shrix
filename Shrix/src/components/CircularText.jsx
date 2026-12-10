@@ -4,7 +4,7 @@ import defaultLogo from '../assets/logo.png';
 import './CircularText.css';
 
 const CircularText = ({ 
-  text = "SHRIX TECHNOLOGIES • SHRIX TECHNOLOGIES • ", 
+  text = "ShRiX TECHNOLOGIES • ShRiX TECHNOLOGIES • ", 
   radius: initialRadius = 200, 
   fontSize: initialFontSize = "1rem", 
   logoSize: initialLogoSize = 220,
@@ -20,13 +20,13 @@ const CircularText = ({
   useEffect(() => {
     const handleResize = () => {
       if (window.innerWidth < 480) {
-        setResponsiveRadius(initialRadius * 0.6);
-        setResponsiveFontSize((parseFloat(initialFontSize) * 0.7) + (initialFontSize.includes('rem') ? 'rem' : 'px'));
-        setResponsiveLogoSize(initialLogoSize * 0.6);
+        setResponsiveRadius(initialRadius * 0.45);
+        setResponsiveFontSize((parseFloat(initialFontSize) * 0.5) + (initialFontSize.includes('rem') ? 'rem' : 'px'));
+        setResponsiveLogoSize(initialLogoSize * 0.45);
       } else if (window.innerWidth < 768) {
-        setResponsiveRadius(initialRadius * 0.8);
-        setResponsiveFontSize((parseFloat(initialFontSize) * 0.9) + (initialFontSize.includes('rem') ? 'rem' : 'px'));
-        setResponsiveLogoSize(initialLogoSize * 0.8);
+        setResponsiveRadius(initialRadius * 0.65);
+        setResponsiveFontSize((parseFloat(initialFontSize) * 0.7) + (initialFontSize.includes('rem') ? 'rem' : 'px'));
+        setResponsiveLogoSize(initialLogoSize * 0.65);
       } else {
         setResponsiveRadius(initialRadius);
         setResponsiveFontSize(initialFontSize);

@@ -99,3 +99,11 @@ ul {
   transform: translateY(0);
   background-color: rgba(0, 74, 173, 0.1);
 }
+
+/* Global Date Input Calendar Icon Dark Theme */
+input[type="date"] {
+  color-scheme: dark;
+}
+input[type="date"]::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+}

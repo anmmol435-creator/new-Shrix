@@ -124,9 +124,20 @@
 
 @media (max-width: 768px) {
   .orbit-container {
-    transform: scale(0.5);
+    transform: scale(0.55);
   }
   .orbit-section {
     padding: 2rem 0;
+    height: 500px;
+  }
+}
+
+@media (max-width: 500px) {
+  .orbit-container {
+    transform: scale(0.38);
+  }
+  .orbit-section {
+    padding: 1rem 0;
+    height: 340px;
   }
 }

@@ -12,6 +12,7 @@ const Navbar = () => {
   const navItems = [
     { label: 'Home', path: '/' },
     { label: 'About Us', path: '/about' },
+    { label: 'Training', path: '/training' },
     { label: 'Internship', path: '/internship' },
     { label: 'Contact Us', path: '/contact' }
   ];
@@ -33,7 +34,7 @@ const Navbar = () => {
           <PillNav items={navItems} onItemClick={closeMobileMenu} />
           <ul className="nav-menu-extra">
             <li className="nav-item">
-              <Link to="/register" className="nav-links nav-links-btn" onClick={closeMobileMenu}>Register</Link>
+              <Link to="/enroll-now" className="nav-links nav-links-btn" onClick={closeMobileMenu}>Enroll Now</Link>
             </li>
           </ul>
         </div>
@@ -43,4 +44,3 @@ const Navbar = () => {
 };
 
 export default Navbar;
-

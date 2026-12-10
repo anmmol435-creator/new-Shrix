@@ -3,19 +3,82 @@ import OrbitImages from './OrbitImages';
 import TiltedCard from './TiltedCard';
 import logo from '../assets/logo.png';
 
+const contactEmail = 'shrixtechnologies@gmail.com';
+const contactEndpoint = `https://formsubmit.co/ajax/${contactEmail}`;
+
 const Contact = () => {
-  const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '' });
+  const [formData, setFormData] = useState({ name: '', email: '', contactNumber: '', course: '', duration: '', message: '' });
   const [submitted, setSubmitted] = useState(false);
+  const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = (e) => {
+  const handleWhatsAppSubmit = (e) => {
     e.preventDefault();
-    setSubmitted(true);
-    setTimeout(() => setSubmitted(false), 4000);
-    setFormData({ name: '', email: '', subject: '', message: '' });
+    const form = e.target.closest('form');
+    if (!form.reportValidity()) {
+      return;
+    }
+
+    const whatsappNumber = '919041997720';
+    const messageText = `Hello ShRiX Technologies, I have a message/inquiry.
+
+*Full Name:* ${formData.name}
+*Email Address:* ${formData.email}
+*Contact Number:* ${formData.contactNumber}
+*Course:* ${formData.course}
+*Training Duration:* ${formData.duration}
+*Message:* ${formData.message}`;
+
+    const encodedText = encodeURIComponent(messageText);
+    const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodedText}`;
+    window.open(whatsappUrl, '_blank');
+  };
+
+  const handleEmailSubmit = async (e) => {
+    e.preventDefault();
+    setSubmitted(false);
+    setError('');
+    setLoading(true);
+
+    try {
+      const response = await fetch(contactEndpoint, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          contactNumber: formData.contactNumber,
+          course: formData.course,
+          duration: formData.duration,
+          message: formData.message,
+          _subject: `New website inquiry from ${formData.name}`,
+          _replyto: formData.email,
+          _template: 'table',
+          _captcha: 'false',
+        }),
+      });
+
+      const result = await response.json().catch(() => ({}));
+
+      if (!response.ok) {
+        throw new Error(result.message || 'Unable to send message.');
+      }
+
+      setSubmitted(true);
+      setTimeout(() => setSubmitted(false), 5000);
+      setFormData({ name: '', email: '', contactNumber: '', course: '', duration: '', message: '' });
+    } catch (err) {
+      setError(err.message || 'Message could not be sent. Please try again.');
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -40,16 +103,16 @@ const Contact = () => {
             <div className="info-icon">📞</div>
             <div>
               <h3>Call Us</h3>
-              <p>+91 1234567890</p>
-              <p className="small-text">Mon – Sat: 9:00 AM – 6:00 PM</p>
+              <p>+91 9041997720</p>
+              <p className="small-text">Mon – Fri: 9:00 AM – 6:00 PM</p>
             </div>
           </div>
           <div className="contact-info-card">
             <div className="info-icon">✉️</div>
             <div>
               <h3>Email Us</h3>
-              <p>info@shrixtechnologies.com</p>
-              <p>support@shrixtechnologies.com</p>
+              <p><a href="mailto:info@shrixtechnologies.com" style={{ color: 'inherit', textDecoration: 'none' }}>info@shrixtechnologies.com</a></p>
+              <p><a href={`mailto:${contactEmail}`} style={{ color: 'inherit', textDecoration: 'none' }}>{contactEmail}</a></p>
             </div>
           </div>
           <div className="contact-info-card">
@@ -57,7 +120,7 @@ const Contact = () => {
             <div>
               <h3>Working Hours</h3>
               <p>Monday – Friday: 9 AM – 6 PM</p>
-              <p>Saturday: 10 AM – 4 PM</p>
+              <p>Saturday - Sunday: Holiday</p>
             </div>
           </div>
         </div>
@@ -70,7 +133,12 @@ const Contact = () => {
               ✅ Thank you! Your message has been sent. We'll get back to you shortly.
             </div>
           )}
-          <form onSubmit={handleSubmit} className="contact-form">
+          {error && (
+            <div className="error-banner">
+              {error}
+            </div>
+          )}
+          <form onSubmit={handleEmailSubmit} className="contact-form">
             <div className="form-row">
               <div className="form-group">
                 <label>Full Name</label>
@@ -82,14 +150,55 @@ const Contact = () => {
               </div>
             </div>
             <div className="form-group">
-              <label>Subject</label>
-              <input type="text" name="subject" value={formData.subject} onChange={handleChange} required placeholder="How can we help you?" />
+              <label>Contact Number</label>
+              <input type="tel" name="contactNumber" value={formData.contactNumber} onChange={handleChange} required placeholder="Your contact number" />
+            </div>
+            <div className="form-row">
+              <div className="form-group">
+                <label>Course</label>
+                <select name="course" value={formData.course} onChange={handleChange} required style={{ width: '100%', padding: '0.8rem 1rem', borderRadius: '12px', border: '1px solid #ddd', background: '#fff', color: '#333', fontSize: '1rem', outline: 'none', fontFamily: 'inherit' }}>
+                  <option value="" disabled>Select a course</option>
+                  <option value="Python">Python</option>
+                  <option value="C++">C++</option>
+                  <option value="JavaScript">JavaScript</option>
+                  <option value="Salesforce CRM">Salesforce CRM</option>
+                  <option value="Fullstack Development (MERN)">Fullstack Development (MERN)</option>
+                  <option value="UI/UX Design">UI/UX Design</option>
+                  <option value="Digital Marketing">Digital Marketing</option>
+                  <option value="Software Development">Software Development</option>
+                </select>
+              </div>
+              <div className="form-group">
+                <label>Training Duration</label>
+                <select name="duration" value={formData.duration} onChange={handleChange} required style={{ width: '100%', padding: '0.8rem 1rem', borderRadius: '12px', border: '1px solid #ddd', background: '#fff', color: '#333', fontSize: '1rem', outline: 'none', fontFamily: 'inherit' }}>
+                  <option value="" disabled>Select duration</option>
+                  <option value="6 Weeks">6 Weeks</option>
+                  <option value="6 Months">6 Months</option>
+                </select>
+              </div>
             </div>
             <div className="form-group">
               <label>Message</label>
               <textarea name="message" value={formData.message} onChange={handleChange} required placeholder="Write your message here..." rows="5" />
             </div>
-            <button type="submit" className="btn btn-primary contact-submit-btn">Send Message 🚀</button>
+            <div className="contact-button-group" style={{ display: 'flex', flexDirection: 'column', gap: '1rem', marginTop: '1.5rem' }}>
+              <button
+                type="button"
+                onClick={handleWhatsAppSubmit}
+                className="btn btn-whatsapp contact-submit-btn"
+                style={{ marginTop: 0 }}
+              >
+                Send Message (via WhatsApp)
+              </button>
+              <button
+                type="submit"
+                className="btn btn-email contact-submit-btn"
+                style={{ marginTop: 0 }}
+                disabled={loading}
+              >
+                {loading ? 'Sending...' : 'Send Message (via Email) 🚀'}
+              </button>
+            </div>
           </form>
         </div>
       </div>
@@ -98,8 +207,8 @@ const Contact = () => {
         <TiltedCard rotateDegree={20} glareOpacity={0.5}>
           <img src={logo} alt="ShRiX Logo" className="tilted-logo" />
           <div className="tilted-card-text">
-            <h2 style={{ color: 'var(--primary-green)', marginTop: '1.5rem', fontSize: '2rem' }}>ShRiX Technologies</h2>
-            <p style={{ color: 'var(--text-light)', fontSize: '1.1rem' }}>Innovation in every pixel.</p>
+            <h2 className="tilted-card-title" style={{ color: 'var(--primary-green)', marginTop: '1.5rem' }}>ShRiX Technologies</h2>
+            <p className="tilted-card-subtitle" style={{ color: 'var(--text-light)' }}>Innovation in every pixel.</p>
           </div>
         </TiltedCard>
       </div>

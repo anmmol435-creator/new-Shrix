@@ -5,7 +5,8 @@ import CircularText from './CircularText';
 import ExpertiseValues from './ExpertiseValues';
 import LogoLoop from './LogoLoop';
 import RotatingText from './RotatingText';
-import trainingDevLogo from '../assets/training-dev.png';
+import trainingDevelopmentImage from '../assets/training-development-hd.jpeg';
+import ScrollFloat from './ScrollFloat';
 
 const Home = () => {
   return (
@@ -15,7 +16,7 @@ const Home = () => {
           <h1 className="hero-title">Welcome to <span className="highlight">ShRiX</span> Technologies</h1>
           <p className="hero-subtitle">Innovating the future with cutting-edge software solutions.</p>
           <div className="hero-buttons">
-            <Link to="/register" className="btn btn-primary">Get Started</Link>
+            <Link to="/enroll-now" className="btn btn-primary">Enroll Now</Link>
           </div>
           <div className="hero-logo-loop">
             <p className="loop-label">Trusted Technologies & Skills</p>
@@ -30,9 +31,18 @@ const Home = () => {
 
       <section className="impact-section">
         <div className="impact-container">
-          <h2 className="impact-title">Turning Code into <span className="impact-accent">Impact</span>.</h2>
+          <ScrollFloat
+            animationDuration={1}
+            ease="back.inOut(2)"
+            scrollStart="center bottom+=50%"
+            scrollEnd="bottom bottom-=40%"
+            stagger={0.03}
+            containerClassName="impact-title"
+          >
+            Turning Code into Impact.
+          </ScrollFloat>
           <p className="impact-text">
-            <strong>Shrix Technologies Pvt. Ltd.</strong> is a leading custom software development company specializing in product development, legacy system modernization, and data-driven eCommerce solutions. We also provide expert web and mobile app development, ERP implementation, and cloud-based software services. Our team is committed to delivering innovative, scalable, and tailored IT solutions to help businesses grow efficiently.
+            <strong>Shrix Technologies Pvt. Ltd.</strong> is a leading custom software development company specializing in product development, legacy system modernization, and data-driven eCommerce solutions. We also provide expert web and mobile app development, CRM implementation, and cloud-based software services. Our team is committed to delivering innovative, scalable, and tailored IT solutions to help businesses grow efficiently.
           </p>
         </div>
       </section>
@@ -70,12 +80,12 @@ const Home = () => {
       <TechStack />
 
       <CircularText 
-        text="SHRIX TECHNOLOGIES • SHRIX TECHNOLOGIES • " 
+        text="ShRiX TECHNOLOGIES • ShRiX TECHNOLOGIES • " 
         spinDuration={20} 
         radius={220}
         fontSize="1.8rem"
-        logoSize={250}
-        centerImage={trainingDevLogo}
+        logoSize={340}
+        centerImage={trainingDevelopmentImage}
       />
 
       <section className="training-section">

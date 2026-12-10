@@ -1,0 +1,9 @@
+# robots.txt for ShRiX Technologies
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /manager/
+Disallow: /staff/
+
+# Sitemap location
+Sitemap: https://shrixtechnologies.com/sitemap.xml
